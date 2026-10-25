@@ -173,7 +173,9 @@ func handler() http.Handler {
 		"yubikey-agent":   true,
 	}
 	geomysORGModules := map[string]bool{
-		"ct-archive": true,
+		"ct-archive":   true,
+		"goup":         true,
+		"unbound-wasm": true,
 	}
 	mux.Handle("filippo.io/{name}", PkgsiteHandler("filippo.io", filippoIOModules, StaticHandler()))
 	mux.Handle("filippo.io/{name}/", PkgsiteHandler("filippo.io", filippoIOModules, StaticHandler()))
