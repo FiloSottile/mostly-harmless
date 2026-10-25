@@ -31,7 +31,7 @@ basename "$1" > "$ROOTFS_DEST/etc/frood-release"
 mkdir -p "$ROOTFS_DEST/etc/mkinitfs"
 echo "disable_trigger=yes" > "$ROOTFS_DEST/etc/mkinitfs/mkinitfs.conf"
 
-export ALPINE_BRANCH=edge
+export REPOS_FILE=/mnt/repositories
 export SCRIPT_CHROOT=yes
 export FS_SKEL_DIR=/mnt/root
 export FS_SKEL_CHOWN=root:root

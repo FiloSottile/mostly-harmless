@@ -30,7 +30,7 @@ rc-update add killprocs shutdown
 rc-update add acpid default
 rc-update add cronie default
 rc-update add local default
-rc-update add openntpd default
+rc-update add ntpd-rs default
 rc-update add smartd default
 rc-update add zfs-zed default
 rc-update add sshd default

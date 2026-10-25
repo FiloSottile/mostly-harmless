@@ -14,7 +14,7 @@ tzdata
 # Daemons and services
 dhcpcd
 openresolv
-openntpd
+ntpd-rs@testing
 openssh
 mosh-server
 smartmontools
