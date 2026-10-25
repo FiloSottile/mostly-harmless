@@ -38,14 +38,14 @@ case "$1" in
         docker run --privileged --rm -it -v "$PWD":/mnt -w /root \
             -v "$(go env GOCACHE)":/root/.cache/go-build \
             -v "$(go env GOMODCACHE)":/root/go/pkg/mod \
-            golang:1.24.4-alpine3.22 /mnt/frood-build.sh /mnt/images/"$image"
+            golang:1.27.3-alpine3.24 /mnt/frood-build.sh /mnt/images/"$image"
         ;;
     qemu)
         image=$(latest_image)
         echo "Running image $image in QEMU (terminate with Ctrl-A X," \
             "shutdown with Ctrl-A C system_powerdown)"
         if [ ! -f QEMU_EFI.fd ]; then
-            docker run --rm -v "$PWD":/mnt alpine:3.20.3 sh -c \
+            docker run --rm -v "$PWD":/mnt alpine:3.24 sh -c \
                 'apk add --no-cache aavmf && cp /usr/share/AAVMF/QEMU_EFI.fd /mnt/'
         fi
         qemu-system-aarch64 -M virt -cpu cortex-a72 -m 4G -nographic \
@@ -54,13 +54,13 @@ case "$1" in
             -nic user -nic user,net=10.0.3.0/24
         ;;
     format)
-        docker run --rm -v "$PWD":/mnt alpine:3.20.3 sh -c \
+        docker run --rm -v "$PWD":/mnt alpine:3.24 sh -c \
             'apk add --no-cache dosfstools && mkfs.vfat -C -i B61B19E7 /mnt/usb_disk.img $(( 128 * 1024 ))'
         ;;
     flash)
         image=$(latest_image)
         echo "Flashing image $image to $2"
-        docker run --rm -it -v "$PWD":/mnt alpine:3.21 \
+        docker run --rm -it -v "$PWD":/mnt alpine:3.24 \
             /mnt/frood-mkimg.sh /mnt/images/"$image" /mnt/flash.img
         diskutil list "$2" | grep "external, physical" > /dev/null
         diskutil unmountDisk "$2"

@@ -39,6 +39,10 @@ PACKAGES="$(grep -v -e '^#' -e '^$' /mnt/packages)"
 export PACKAGES
 ./alpine-make-rootfs "$ROOTFS_DEST" /mnt/setup.sh
 
+__ "Testing rootfs"
+
+FROOD_ROOTFS="$ROOTFS_DEST" go test -C /mnt -count=1 -v -run '^TestRootfs' ./tests
+
 __ "Building initramfs"
 
 cd "$ROOTFS_DEST"

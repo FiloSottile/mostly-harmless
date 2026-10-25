@@ -1,6 +1,6 @@
 module filippo.io/mostly-harmless/frood
 
-go 1.24.1
+go 1.27.3
 
 require (
 	filippo.io/mostly-harmless/zfspasskey v0.0.0-20250510214655-b453995f5b6b
@@ -8,7 +8,15 @@ require (
 )
 
 require (
-	filippo.io/age v1.2.2-0.20250510133725-b6716261a31f // indirect
-	golang.org/x/crypto v0.24.0 // indirect
-	golang.org/x/sys v0.21.0 // indirect
+	filippo.io/age v1.3.2 // indirect
+	filippo.io/hpke v0.4.0 // indirect
+	golang.org/x/crypto v0.55.0 // indirect
+	golang.org/x/mod v0.42.0 // indirect
+	golang.org/x/sync v0.24.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/telemetry v0.0.0-20261010193011-f71dc92da45e // indirect
+	golang.org/x/tools v0.52.0 // indirect
+	golang.org/x/vuln v1.9.0 // indirect
 )
+
+tool golang.org/x/vuln/cmd/govulncheck
