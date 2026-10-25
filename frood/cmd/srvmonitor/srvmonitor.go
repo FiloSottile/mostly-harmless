@@ -9,6 +9,7 @@ package main
 
 import (
 	"fmt"
+	"html"
 	"io"
 	"log"
 	"net/http"
@@ -68,9 +69,9 @@ func index(w http.ResponseWriter, r *http.Request) {
 	io.WriteString(w, header)
 
 	out, err := exec.CommandContext(r.Context(), "/etc/monitor.d/index.sh").CombinedOutput()
-	w.Write(out)
+	io.WriteString(w, html.EscapeString(string(out)))
 	if err != nil {
-		fmt.Fprintf(w, "error: %v\n", err)
+		io.WriteString(w, html.EscapeString(fmt.Sprintf("error: %v\n", err)))
 	}
 }
 
