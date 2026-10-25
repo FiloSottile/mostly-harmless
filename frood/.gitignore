@@ -3,7 +3,7 @@
 /QEMU_EFI.fd
 /root/root/.ssh/id_ed25519
 /root/etc/ssh/ssh_host_ed25519_key
-/root/etc/ssmtp/ssmtp.conf
+/root/etc/msmtprc
 /root/etc/ssl/frood-key.pem
 /root/etc/zfs/passwords.yaml
 /root/etc/ksmbd/ksmbdpwd.db

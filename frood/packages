@@ -19,7 +19,7 @@ openssh
 mosh-server
 smartmontools
 tailscale
-ssmtp
+msmtp
 cronie
 ksmbd-tools
 
