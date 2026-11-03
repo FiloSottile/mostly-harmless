@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://age-encryption.org/pq-warning">
+    <title>age and post-quantum cryptography</title>
+    <style>
+        :root {
+            font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+            color-scheme: light dark;
+        }
+        sub, sup {
+            line-height: 0;
+        }
+        p, li {
+            line-height: 1.8em;
+        }
+        a {
+            color: inherit;
+        }
+        header {
+            margin: 4rem auto 0;
+            max-width: 350px;
+            padding: 0 10px;
+        }
+        main {
+            width: auto;
+            max-width: 700px;
+            padding: 0 15px;
+            margin: 5rem auto;
+        }
+        code, pre {
+            color: Canvas;
+            background-color: CanvasText;
+            font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+            -webkit-font-smoothing: antialiased;
+        }
+        :not(pre) > code {
+            font-size: 0.8em;
+            padding: 4px 5px;
+        }
+        pre {
+            padding: 1em;
+            overflow-x: auto;
+            line-height: 1.5em;
+            font-size: 0.8em;
+        }
+		img {
+			max-width: 100%;
+			height: auto;
+            margin: 0 auto;
+            display: block;
+		}
+        li + li {
+            margin-top: 0.5em;
+        }
+		@media print {
+			main {
+				margin: 0;
+				padding: 0;
+			}
+		}
+    </style>
+</head>
+<body>
+
+<header>
+	<a href="https://age-encryption.org/"><picture>
+        <source srcset="images/age_logo_white.png" media="(prefers-color-scheme: dark)">
+        <img src="images/age_logo.png" alt="The age logo, a wireframe of St. Peters dome in Rome, with the text: age, file encryption">
+    </picture></a>
+</header>
+
+<main>
+<style>
+    header img {
+        max-width: 250px;
+    }
+</style>
+<h1>age and post-quantum cryptography</h1>
+<p>age’s job is to keep your files confidential for a long time in the future. Due
+to <a href="https://words.filippo.io/crqc-timeline/">recent updates to quantum cryptanalysis timelines</a>,
+we don’t believe age’s original X25519-based keys are up to that job anymore,
+and you need to take action.</p>
+<p><strong>Your files encrypted with legacy keys may become retroactively decryptable in
+the future, sooner than most of us anticipated.</strong> You need to generate new
+post-quantum keys, and you need to re-encrypt files that were encrypted with
+legacy non-PQ keys.</p>
+<p>If a file encrypted with legacy non-PQ keys is public or anyway recorded by an
+attacker, you should assume its contents may become compromised in the future
+regardless of whether it is re-encrypted now.</p>
+<p>age v1.3.0 and rage 0.13.0 introduce support for new post-quantum key types. The
+age v1.4.0 and rage 0.13.0 commands warn about any use of legacy non-PQ keys,
+and change the <code>age-keygen</code> and <code>rage-keygen</code> default to post-quantum keys.
+Future versions of age and rage will block encrypting with legacy non-PQ keys.</p>
+<pre><code>$ age --version
+v1.4.0
+$ age-keygen -o pq.txt
+Public key: age1pq18e[... 1950 more characters ...]
+$ age -d -i old.txt file.age | age -e -i pq.txt -o new.age
+age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning
+</code></pre>
+<p>You can opt-in to the block by setting <code>AGE_PQC_REQUIRED</code> to
+<code>ALLOW_ONLY_DECRYPT</code> (the future default) or <code>YES</code> (which will also block
+decryption). You will be able to opt-out from the block by setting it to
+<code>ALLOW_INSECURE</code> (the current default).</p>
+<p>You can separately opt-out of the warnings by setting <code>AGE_PQC_WARNINGS</code> to
+<code>SILENCE_I_KNOW_ITS_NOT_SAFE</code>. You can also set it to <code>VERBOSE</code> to get more
+details about which keys are not post-quantum and need replacing.</p>
+<h3>What about password encryption?</h3>
+<p>Password-encrypted files (<code>age -p</code>) are already post-quantum and require no
+action. (Concerns about symmetric key sizes and quantum computers <a href="https://words.filippo.io/128-bits/">are
+misguided</a>.)</p>
+<h3>How can I tell if a key is secure?</h3>
+<p>The following prefixes indicate a secure, post-quantum key:</p>
+<ul>
+<li><code>age1pq1…</code></li>
+<li><code>AGE-SECRET-KEY-PQ-1…</code></li>
+<li><code>age1tagpq1…</code></li>
+</ul>
+<p>You can usually tell if a <em>public</em> key is post-quantum because it is very long.
+(Private keys are the same length as legacy non-PQ keys.)</p>
+<p>Most other keys are not post-quantum, including:</p>
+<ul>
+<li><code>age1…</code> with no second 1</li>
+<li><code>AGE-SECRET-KEY-1…</code></li>
+<li><code>ssh-ed25519 AAAA…</code></li>
+<li><code>ssh-rsa AAAA…</code></li>
+<li><code>age1tag1…</code></li>
+<li><code>age1yubikey1…</code></li>
+<li><code>age1se1…</code></li>
+<li><code>age1tpm1…</code></li>
+</ul>
+<p>You can test a key by using it with age v1.4.0 or rage 0.13.0 and
+<code>AGE_PQC_REQUIRED=YES</code>.</p>
+<h3>How can I tell if a file is secure?</h3>
+<p>Use <code>age-inspect</code> with age v1.4.0.</p>
+<pre><code>$ age-inspect secrets.age
+secrets.age is an age file, version &quot;age-encryption.org/v1&quot;.
+
+This file is encrypted to the following recipient types:
+  - &quot;mlkem768x25519&quot;
+
+This file uses post-quantum encryption.
+
+[...]
+</code></pre>
+<pre><code>$ age-inspect legacy.age
+legacy.age is an age file, version &quot;age-encryption.org/v1&quot;.
+
+This file is encrypted to the following recipient types:
+  - &quot;X25519&quot;
+
+This file does NOT use post-quantum encryption.
+
+[...]
+</code></pre>
+<h3>What about the YubiKey plugin?</h3>
+<p>age-plugin-yubikey 0.6.0 can generate new hybrid post-quantum keys on all
+supported YubiKeys.</p>
+<p>The post-quantum component of these keys is stored PIN-protected on the YubiKey,
+and the public keys and files are secure against quantum computers. However, an
+attacker with a quantum computer can bypass touch enforcement and extract the
+key with access to the YubiKey and the PIN. This is the best that can be done
+until hardware support for ML-KEM is rolled out.</p>
+<h3>What about other plugins?</h3>
+<p>age v1.4.0 and rage 0.13.0 warn about encrypting files using plugins that don’t
+actively assert post-quantum security.</p>
+<p>Please refer to the documentation of each plugin for guidance.</p>
+<p>Plugin authors are encouraged to implement either <code>age1tagpq1…</code> or <code>age1pq1…</code>
+public keys, which also avoid the need for the plugin at encryption time, or to
+assert the <code>postquantum</code> <a href="https://c2sp.org/age-plugin#phase-2-plugin-bi-directional">label</a>.
+Note that a new <code>mlkem768p256tagv2</code> stanza type was <a href="https://github.com/C2SP/C2SP/pull/402">recently
+introduced</a>.</p>
+<h3>What about SSH keys?</h3>
+<p>Encrypting to SSH keys was always a hack, because SSH keys are authentication
+keys, not encryption keys. With RSA and ECC, there was a way to use an
+authentication key pair to encrypt. With post-quantum algorithms, there is not.</p>
+<p>Encrypting to SSH keys is over.</p>
+<h3>What about library use?</h3>
+<p>The <code>filippo.io/age</code> Go module and <code>age</code> Rust crate also support post-quantum
+keys from age v1.3.0 and rage 0.13.0. They do <em>not</em> print warnings, but legacy
+key types are deprecated from age v1.4.0 and rage 0.13.0.</p>

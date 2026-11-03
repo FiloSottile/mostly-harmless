@@ -80,6 +80,11 @@ GET https://geomys.org/images/geomys_orizz_B_positivo.png
 GET https://geomys.org/images/does_not_exist
 code == 404
 
+GET https://age-encryption.org/pq-warning
+body contains post-quantum
+
+GET https://age-encryption.org/images/age_logo.png
+
 GET https://geomys.it/
 body contains Geomys Trust and Transparency
 
