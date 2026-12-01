@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+    The social media images of the Magnolia pages. With no title and date, the
+    image is only the logo. To render them, run
+
+        chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        "$chrome" --headless --hide-scrollbars --window-size=1200,630 \
+            --screenshot=filippo.io/images/magnolia_card.png \
+            "file://$PWD/magnolia/card.html"
+        "$chrome" --headless --hide-scrollbars --window-size=1200,630 \
+            --screenshot=filippo.io/images/magnolia_hello.png \
+            "file://$PWD/magnolia/card.html?date=17 December 2026&title=Magnolia, a free post-%E2%81%A0quantum%C2%A0CA operated in Europe"
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <style>
+        html, body {
+            margin: 0;
+            width: 1200px;
+            height: 630px;
+            overflow: hidden;
+        }
+        body {
+            box-sizing: border-box;
+            background-color: white;
+            color: #1d1d1b;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            display: grid;
+            place-items: center;
+        }
+        img {
+            height: 380px;
+        }
+        div {
+            display: none;
+        }
+        body.post {
+            padding: 70px 90px;
+            place-items: start;
+            align-content: space-between;
+        }
+        body.post img {
+            height: 250px;
+        }
+        body.post div {
+            display: block;
+        }
+        time {
+            display: block;
+            margin-bottom: 14px;
+            color: #6e6e6a;
+            font-size: 30px;
+        }
+        p {
+            margin: 0;
+            font-size: 68px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+    </style>
+</head>
+<body>
+    <img src="../filippo.io/images/magnolia_fondo_rosa.svg" alt="Magnolia">
+    <div>
+        <time></time>
+        <p></p>
+    </div>
+    <script>
+        const params = new URLSearchParams(location.search);
+        if (params.get("title")) {
+            document.body.classList.add("post");
+            document.querySelector("time").textContent = params.get("date");
+            document.querySelector("p").textContent = params.get("title");
+        }
+    </script>
+</body>
+</html>

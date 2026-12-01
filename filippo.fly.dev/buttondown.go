@@ -36,6 +36,7 @@ type buttondownEmail struct {
 		OverrideSlug  string        `json:"override_slug"`
 		OverrideGUID  string        `json:"override_guid"`
 		OverrideImage string        `json:"override_image"`
+		OverrideURL   string        `json:"override_url"`
 		FooterCode    template.HTML `json:"footer_code"`
 	} `json:"metadata"`
 	Image string `json:"-"`
@@ -49,6 +50,18 @@ func canonicalSlug(e *buttondownEmail) string {
 		return e.Slug
 	}
 	return e.ID
+}
+
+// emailURL returns the URL of the web version of e.
+//
+// If the override_url metadata field is set, the email is a cross-post of a
+// page hosted elsewhere. Its body only goes out by email. Its index entry, its
+// feed item, and its archive page all lead to the override URL.
+func emailURL(e *buttondownEmail) string {
+	if e.Metadata.OverrideURL != "" {
+		return e.Metadata.OverrideURL
+	}
+	return "https://words.filippo.io/" + canonicalSlug(e) + "/"
 }
 
 var emailsMu sync.RWMutex
@@ -169,6 +182,10 @@ func EmailHandler() http.Handler {
 			http.Error(w, "not found", http.StatusNotFound)
 			return
 		}
+		if email.Metadata.OverrideURL != "" {
+			http.Redirect(w, r, email.Metadata.OverrideURL, http.StatusFound)
+			return
+		}
 		if canonical := canonicalSlug(email); canonical != slug {
 			target := "/" + canonical + "/"
 			http.Redirect(w, r, target, http.StatusFound)
@@ -245,7 +262,7 @@ func feedItems() []*feeds.Item {
 			Title:       email.Subject,
 			Created:     created,
 			Link: &feeds.Link{
-				Href: "https://words.filippo.io/" + canonicalSlug(email) + "/",
+				Href: emailURL(email),
 			},
 			Author: &feeds.Author{
 				Name: "Filippo Valsorda <feed@filippo.io>",
@@ -254,6 +271,9 @@ func feedItems() []*feeds.Item {
 		}
 		if email.Metadata.OverrideGUID != "" {
 			item.Id = email.Metadata.OverrideGUID
+		}
+		if email.Metadata.OverrideURL != "" {
+			item.Content = crossPostContent(email)
 		}
 		if email.Description != "" {
 			item.Description = email.Description
@@ -264,6 +284,22 @@ func feedItems() []*feeds.Item {
 		}
 	}
 	return items
+}
+
+// crossPostContent returns the feed content of an email with an override URL,
+// which is a link to that URL in place of the body.
+func crossPostContent(e *buttondownEmail) string {
+	u, err := url.Parse(e.Metadata.OverrideURL)
+	if err != nil {
+		return ""
+	}
+	var b strings.Builder
+	if e.Description != "" {
+		fmt.Fprintf(&b, "<p>%s</p>\n", template.HTMLEscapeString(e.Description))
+	}
+	fmt.Fprintf(&b, `<p><a href="%s">Read it on %s</a></p>`,
+		template.HTMLEscapeString(u.String()), template.HTMLEscapeString(u.Host))
+	return b.String()
 }
 
 var buttondownClient = &http.Client{
@@ -368,6 +404,13 @@ func fetchMails() error {
 		email.Image = extractLastImage(email.Body)
 		if email.Metadata.OverrideImage != "" {
 			email.Image = email.Metadata.OverrideImage
+		}
+
+		if o := email.Metadata.OverrideURL; o != "" {
+			if u, err := url.Parse(o); err != nil || u.Scheme != "https" || u.Host == "" {
+				log.Printf("ignoring invalid override_url %q of email %q", o, email.ID)
+				email.Metadata.OverrideURL = ""
+			}
 		}
 
 		if _, err := time.Parse(time.RFC3339, email.PublishDate); err != nil {

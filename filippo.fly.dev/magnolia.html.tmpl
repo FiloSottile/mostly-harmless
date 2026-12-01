@@ -1,0 +1,329 @@
+{{ define "meta" }}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="alternate" type="application/rss+xml" title="Magnolia" href="https://blog.magnolia-ca.eu/rss/">
+
+    <title>{{ .Title }}</title>
+    <meta name="description" content="{{ .Description }}">
+    <link rel="canonical" href="{{ .URL }}">
+    <meta property="og:site_name" content="Magnolia">
+    <meta property="og:title" content="{{ .Title }}">
+    <meta property="og:description" content="{{ .Description }}">
+    <meta property="og:url" content="{{ .URL }}">
+    <meta property="og:image" content="{{ .Image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {{ if .Post }}<meta property="og:type" content="article">
+    <meta property="article:published_time" content="{{ .Post.PublishDate }}">
+    {{ else }}<meta property="og:type" content="website">
+    {{ end }}
+{{ end }}
+
+{{ define "head" }}{{ template "meta" . }}
+    <style>
+        :root {
+            --ink: #1d1d1b;
+            --pink: #e3b6b7;
+            --muted: #6e6e6a;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color-scheme: light;
+            color: var(--ink);
+            background-color: white;
+        }
+        body {
+            margin: 0;
+        }
+        header, main, footer {
+            box-sizing: border-box;
+            max-width: 46rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        header {
+            padding-top: 2.5rem;
+        }
+        header img {
+            display: block;
+            width: 11rem;
+            height: auto;
+        }
+        main {
+            margin-top: 4rem;
+            margin-bottom: 5rem;
+        }
+        time {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        h1, h2, h3, h4 {
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+        h1 {
+            margin: 0.5rem 0 2.5rem;
+            font-size: clamp(2rem, 6vw, 2.75rem);
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            margin-top: 3rem;
+            font-size: 1.6rem;
+            letter-spacing: -0.01em;
+        }
+        h3, h4 {
+            margin-top: 2.5rem;
+            font-size: 1.25rem;
+        }
+        p, li {
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        sub, sup {
+            line-height: 0;
+        }
+        a {
+            color: inherit;
+            text-decoration-color: var(--pink);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 0.2em;
+        }
+        a:hover {
+            text-decoration-color: currentColor;
+        }
+        li + li {
+            margin-top: 0.75em;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #e6e6e3;
+            margin: 3rem 0;
+        }
+        code, pre {
+            background-color: #f5f5f3;
+            font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+        }
+        :not(pre) > code {
+            font-size: 0.85em;
+            padding: 0.2em 0.35em;
+        }
+        pre {
+            padding: 1em;
+            overflow-x: auto;
+            line-height: 1.5;
+            font-size: 0.85rem;
+        }
+        blockquote {
+            margin-left: 0;
+            padding-left: 1.5em;
+            border-left: 2px solid var(--pink);
+        }
+        article img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+        .posts article + article {
+            margin-top: 3.5rem;
+        }
+        .posts h1 {
+            margin-bottom: 0.75rem;
+            font-size: 1.75rem;
+        }
+        .posts h1 a {
+            text-decoration: none;
+        }
+        .posts p {
+            margin: 0;
+        }
+        .subscribe {
+            margin: 2.25rem 0 3rem;
+            padding: 1.5rem 1.75rem;
+            background-color: var(--pink);
+            border-top-left-radius: 2rem;
+        }
+        .subscribe p {
+            margin: 0 0 1rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .subscribe form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 30rem;
+        }
+        .subscribe input, .subscribe button {
+            font: inherit;
+            color: inherit;
+            padding: 0.5em 0.8em;
+            border: 0;
+            border-radius: 0;
+        }
+        .subscribe input {
+            flex: 1;
+            min-width: 0;
+            background-color: white;
+        }
+        .subscribe button {
+            cursor: pointer;
+            background-color: var(--ink);
+            color: white;
+        }
+        footer {
+            margin-bottom: 3rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+        footer p {
+            font-size: inherit;
+            line-height: inherit;
+        }
+        footer a {
+            text-decoration-thickness: 1px;
+        }
+        @media print {
+            .subscribe {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="https://magnolia-ca.eu/"><img src="/images/magnolia_fondo_rosa.svg" alt="Magnolia" width="412" height="263"></a>
+</header>
+{{ end }}
+
+{{ define "subscribe" }}<aside class="subscribe">
+    <p>Subscribe to get updates on our rollout and technical designs. We won't spam you.</p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}" method="post">
+        <input type="email" name="email" placeholder="alice@example.com" autocomplete="email" aria-label="Email address" required>
+        <input type="hidden" value="1" name="embed">
+        <button type="submit">Subscribe</button>
+    </form>
+</aside>{{ end }}
+
+{{ define "foot" }}
+<footer>
+    <p>
+        <a href="https://blog.magnolia-ca.eu/">Blog</a>&ensp;·&ensp;<a href="https://blog.magnolia-ca.eu/rss/">Feed</a>&ensp;·&ensp;<a href="mailto:hi@magnolia-ca.eu">hi@magnolia-ca.eu</a>
+    </p>
+    <p>
+        Magnolia is operated by <a href="https://geomys.it/">Geomys Trust and Transparency SRL</a>.
+        Registered office: Circonvallazione Clodia 163/167, 00195 Rome, Italy.
+        VAT ID: IT18636291009.
+        Rome Companies Register no. 18636291009, REA RM-1797042.
+    </p>
+</footer>
+
+</body>
+</html>
+{{ end }}
+
+{{ define "home" }}{{ template "meta" . }}
+    <meta name="theme-color" content="#e3b6b7">
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color-scheme: light;
+            color: #1d1d1b;
+            background-color: #e3b6b7;
+        }
+        body {
+            margin: 0;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+        }
+        main {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 26rem;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 3rem;
+        }
+        a {
+            color: inherit;
+            text-decoration-color: white;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 0.25em;
+        }
+        p {
+            margin: 1.5rem 0;
+        }
+        form {
+            display: flex;
+            gap: 0.5em;
+            margin: 1.5rem 0;
+        }
+        input, button {
+            font: inherit;
+            color: inherit;
+            padding: 0.4em 0.7em;
+            border: 0;
+            border-radius: 0;
+        }
+        input {
+            flex: 1;
+            min-width: 0;
+            background-color: white;
+        }
+        button {
+            cursor: pointer;
+            background-color: #1d1d1b;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<main>
+    <img src="/images/magnolia_petali_bianchi.svg" alt="Magnolia" width="364" height="214">
+    {{ with .Latest }}<p><a href="https://blog.magnolia-ca.eu/{{ canonicalSlug . }}/">Read the announcement</a></p>{{ end }}
+    <form action="https://buttondown.com/api/emails/embed-subscribe/{{ .Newsletter }}" method="post">
+        <input type="email" name="email" placeholder="alice@example.com" autocomplete="email" aria-label="Email address" required>
+        <input type="hidden" value="1" name="embed">
+        <button type="submit">Subscribe</button>
+    </form>
+    <p><a href="mailto:hi@magnolia-ca.eu">hi@magnolia-ca.eu</a></p>
+</main>
+
+</body>
+</html>
+{{ end }}
+
+{{ define "index" }}{{ template "head" . }}
+<main class="posts">
+    {{ range .Posts }}
+    <article>
+        <time datetime="{{ dateFormat .PublishDate "2006-01-02" }}">
+            {{ dateFormat .PublishDate "2 January 2006" }}</time>
+        <h1><a href="/{{ canonicalSlug . }}/">{{ .Subject }}</a></h1>
+        {{ if .Description }}<p>{{ .Description }}</p>{{ end }}
+    </article>
+    {{ end }}
+    {{ template "subscribe" .Newsletter }}
+</main>
+{{ template "foot" . }}{{ end }}
+
+{{ define "post" }}{{ template "head" . }}
+<main>
+    <article>
+        <time datetime="{{ dateFormat .Post.PublishDate "2006-01-02" }}">
+            {{ dateFormat .Post.PublishDate "2 January 2006" }}</time>
+        <h1>{{ .Post.Subject }}</h1>
+        <section>
+            {{ .Body }}
+        </section>
+    </article>
+    {{ template "subscribe" .Newsletter }}
+</main>
+{{ template "foot" . }}{{ end }}

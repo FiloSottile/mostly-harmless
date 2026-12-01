@@ -1,0 +1,56 @@
+GET https://magnolia-ca.eu/
+body contains <link rel="canonical" href="https://magnolia-ca.eu/">
+body contains <img src="/images/magnolia_petali_bianchi.svg" alt="Magnolia"
+body contains <a href="https://blog.magnolia-ca.eu/test-post/">Read the announcement</a>
+body contains <form action="https://buttondown.com/api/emails/embed-subscribe/magnolia-ca" method="post">
+body contains <a href="mailto:hi@magnolia-ca.eu">hi@magnolia-ca.eu</a>
+
+GET https://magnolia-ca.eu/images/magnolia_petali_bianchi.svg
+header content-type == image/svg+xml
+
+GET https://magnolia-ca.eu/nope
+code == 404
+
+GET https://www.magnolia-ca.eu/foo?bar
+redirect == https://magnolia-ca.eu/foo?bar
+code == 301
+
+GET https://blog.magnolia-ca.eu/
+body ~ <h1><a href="/test-post/">A test\x{a0}po\x{2060}st</a></h1>
+body contains A post for the tests.
+body contains <time datetime="2026-12-01">
+
+GET https://blog.magnolia-ca.eu/test-post
+redirect == /test-post/
+
+GET https://blog.magnolia-ca.eu/test-post/
+body ~ <h1>A test\x{a0}po\x{2060}st</h1>
+body contains <title>A test post</title>
+body contains <meta property="og:title" content="A test post">
+body contains <p>Hello, <em>world</em>!</p>
+body contains Subscribe to get updates on our rollout and technical designs. We won't spam you.
+body ~ (?s)Hello.*embed-subscribe/magnolia-ca.*Goodbye.*embed-subscribe/magnolia-ca
+body !contains subscribe_form
+body contains <link rel="canonical" href="https://blog.magnolia-ca.eu/test-post/">
+body contains <meta property="og:image" content="https://blog.magnolia-ca.eu/images/test.png">
+body contains <meta property="og:description" content="A post for the tests.">
+body contains <meta property="article:published_time" content="2026-12-01T12:00:00Z">
+
+GET https://blog.magnolia-ca.eu/test-post/foo
+code == 404
+
+GET https://blog.magnolia-ca.eu/nope/
+code == 404
+
+GET https://blog.magnolia-ca.eu/feed/
+redirect == /rss/
+
+GET https://blog.magnolia-ca.eu/rss/
+header content-type == application/rss+xml; charset=utf-8
+body contains <link>https://blog.magnolia-ca.eu/test-post/</link>
+body contains <guid isPermaLink="false">test-guid</guid>
+body contains <title>A test post</title>
+body contains Hello, <em>world</em>!
+body contains Goodbye.
+body !contains subscribe_form
+body !contains embed-subscribe

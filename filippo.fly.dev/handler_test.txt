@@ -90,6 +90,18 @@ body contains Geomys Trust and Transparency
 
 GET https://geomys.it/images/geomys_base_positivo.png
 
+GET https://magnolia-ca.eu/
+body contains <a href="mailto:hi@magnolia-ca.eu">hi@magnolia-ca.eu</a>
+
+GET https://www.magnolia-ca.eu/
+redirect == https://magnolia-ca.eu/
+
+GET https://blog.magnolia-ca.eu/
+body contains <link rel="canonical" href="https://blog.magnolia-ca.eu/">
+
+GET https://blog.magnolia-ca.eu/rss/
+body contains <link>https://blog.magnolia-ca.eu/</link>
+
 GET https://blog.filippo.io/123?abc
 redirect == https://words.filippo.io/123?abc
 

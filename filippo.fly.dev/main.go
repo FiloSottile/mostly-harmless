@@ -56,6 +56,7 @@ func handler() http.Handler {
 	buttondown(mux)
 	at(mux)
 	uptime(mux)
+	magnolia(mux)
 
 	mux.Handle("filippo.io/", StaticHandler())
 
