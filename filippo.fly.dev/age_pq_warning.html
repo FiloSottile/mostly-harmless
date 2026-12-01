@@ -83,12 +83,12 @@
 to <a href="https://words.filippo.io/crqc-timeline/">recent updates to quantum cryptanalysis timelines</a>,
 we don’t believe age’s original X25519-based keys are up to that job anymore,
 and you need to take action.</p>
-<p><strong>Your files encrypted with legacy keys may become retroactively decryptable in
+<p><strong>Your files encrypted with legacy keys could become retroactively decryptable in
 the future, sooner than most of us anticipated.</strong> You need to generate new
 post-quantum keys, and you need to re-encrypt files that were encrypted with
 legacy non-PQ keys.</p>
 <p>If a file encrypted with legacy non-PQ keys is public or anyway recorded by an
-attacker, you should assume its contents may become compromised in the future
+attacker, you should assume its contents could become compromised in the future
 regardless of whether it is re-encrypted now.</p>
 <p>age v1.3.0 and rage 0.13.0 introduce support for new post-quantum key types. The
 age v1.4.0 and rage 0.13.0 commands warn about any use of legacy non-PQ keys,
@@ -180,5 +180,9 @@ authentication key pair to encrypt. With post-quantum algorithms, there is not.<
 <p>Encrypting to SSH keys is over.</p>
 <h3>What about library use?</h3>
 <p>The <code>filippo.io/age</code> Go module and <code>age</code> Rust crate also support post-quantum
-keys from age v1.3.0 and rage 0.13.0. They do <em>not</em> print warnings, but legacy
-key types are deprecated from age v1.4.0 and rage 0.13.0.</p>
+keys from age v1.3.0 and rage 0.13.0. They do <em>not</em> print warnings to stderr.</p>
+<p>From age v1.4.0 and rage 0.13.0, generating and encrypting to legacy non-PQ keys
+is deprecated. Note that Go and Rust deprecations <em>do not</em> remove support or
+change runtime behavior; they are only surfaced by IDEs and linters. The Rust
+crate also provide <code>legacy</code> and <code>legacy-decrypt</code> build-time feature flags,
+currently enabled by default.</p>
