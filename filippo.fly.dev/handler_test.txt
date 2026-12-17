@@ -8,6 +8,9 @@ body contains filippo.io/age git https://github.com/FiloSottile/age
 GET https://filippo.io/edwards25519/?go-get=1
 body contains filippo.io/edwards25519 git https://github.com/FiloSottile/edwards25519
 
+GET https://filippo.io/typage/fido2prf/cmd/age-plugin-fido2prf?go-get=1
+body contains filippo.io/typage git https://github.com/FiloSottile/typage
+
 GET https://filippo.io/age
 redirect == https://pkg.go.dev/filippo.io/age
 

@@ -173,6 +173,7 @@ func handler() http.Handler {
 		"sunlight":        true,
 		"passkey":         true,
 		"torchwood":       true,
+		"typage":          true,
 		"xaes256gcm":      true,
 		"yubikey-agent":   true,
 	}
