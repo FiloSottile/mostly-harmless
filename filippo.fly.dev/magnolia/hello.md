@@ -14,7 +14,7 @@ However, post-quantum signatures and public keys are much larger than their clas
 
 Merkle Tree Certificates are a new generation of X.509 certificates designed to make it practical to migrate authentication on the Web to post-quantum signatures, despite their almost ridiculous sizes. A traditional ML-DSA-44 certificate chain with CT would be about 13.3 kB (!!) bytes; an equivalent MTC can be as small as 2,300 bytes.
 
-Now, to make this transition happen, we need MTC CAs. Hence Magnolia.
+Now, to make this transition happen, we need MTC CAs. Hence: Magnolia.
 
 We won’t commit to any specific dates for general availability because no one would believe they are realistic, but we measure time in days and weeks, not months. We’re prioritizing rapid rollout at the moment, but we also have plans to push the ecosystem towards stronger technical assurances in the longer term.
 
