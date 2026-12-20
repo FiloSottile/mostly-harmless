@@ -264,6 +264,9 @@ body contains witness signature present but NOT verified (unknown key), timestam
 GET https://uptime.geomys.org/witness/add-checkpoint/witness.navigli.sunlight.geomys.org+6bc44249
 body contains witness signature valid, timestamp
 
+GET https://uptime.geomys.org/witness/add-checkpoint/witness.loreto.sunlight.geomys.org+1dfe2dc3
+body contains witness signature valid, timestamp
+
 GET https://uptime.geomys.org/witness/add-checkpoint/witness.navigli.sunlight.geomys.org+00000000
 code == 502
 body contains no signature by witness.navigli.sunlight.geomys.org+00000000
