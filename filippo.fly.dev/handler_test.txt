@@ -267,6 +267,9 @@ body contains witness signature valid, timestamp
 GET https://uptime.geomys.org/witness/add-checkpoint/witness.loreto.sunlight.geomys.org+1dfe2dc3
 body contains witness signature valid, timestamp
 
+GET https://uptime.geomys.org/witness/add-checkpoint/witness.sunlight.geomys.org+7c818224
+body contains witness signature valid, timestamp
+
 GET https://uptime.geomys.org/witness/add-checkpoint/witness.navigli.sunlight.geomys.org+00000000
 code == 502
 body contains no signature by witness.navigli.sunlight.geomys.org+00000000
@@ -295,6 +298,9 @@ GET https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.66252.99999.3+d2982f9
 body contains mirror signatures valid, timestamp
 
 GET https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.66252.128.0+48393f19
+body contains mirror signatures valid, timestamp
+
+GET https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.66252.100+7c8a7b2a
 body contains mirror signatures valid, timestamp
 
 GET https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.66252.99999.3+00000000
