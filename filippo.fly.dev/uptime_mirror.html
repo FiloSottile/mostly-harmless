@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://uptime.geomys.org/mirror/">
+    <title>Mirror Uptime Monitoring</title>
+    <style>
+        :root {
+            font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+            color-scheme: light dark;
+        }
+        sub, sup {
+            line-height: 0;
+        }
+        p, li {
+            line-height: 1.8em;
+        }
+        a {
+            color: inherit;
+        }
+        header {
+            margin: 4rem auto 0;
+            max-width: 350px;
+            padding: 0 10px;
+        }
+        main {
+            width: auto;
+            max-width: 700px;
+            padding: 0 15px;
+            margin: 5rem auto;
+        }
+        code, pre {
+            color: Canvas;
+            background-color: CanvasText;
+            font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+            -webkit-font-smoothing: antialiased;
+        }
+        :not(pre) > code {
+            font-size: 0.8em;
+            padding: 4px 5px;
+        }
+        pre {
+            padding: 1em;
+            overflow-x: auto;
+            line-height: 1.5em;
+            font-size: 0.8em;
+        }
+		img {
+			max-width: 100%;
+			height: auto;
+            margin: 0 auto;
+            display: block;
+		}
+        li + li {
+            margin-top: 0.5em;
+        }
+		@media print {
+			main {
+				margin: 0;
+				padding: 0;
+			}
+		}
+    </style>
+</head>
+<body>
+
+
+
+<main>
+<h1>Mirror Uptime Monitoring</h1>
+<p>This is a little service that exercises the endpoints of a
+<a href="https://c2sp.org/tlog-mirror">tlog-mirror</a> to help monitor its uptime.</p>
+<p>It uses the issuance log of a test <a href="https://c2sp.org/mtc-tlog">MTC</a> CA, which
+has three entries of type <code>null_entry</code> and this checkpoint, which never changes</p>
+<pre><code>oid/1.3.6.1.4.1.66252.129.1.0.1
+3
+8yDQAFHLnsABeNlvq2/R+EUx+NHgJMq/3X8yyi41H0s=
+</code></pre>
+<p>The checkpoint is signed by the CA cosigner <code>oid/1.3.6.1.4.1.66252.129.1</code>,
+whose key was destroyed. The log is served at</p>
+<pre><code>https://uptime.geomys.org/mirror/ca/1/
+</code></pre>
+<p>A mirror can be configured with the following log list</p>
+<pre><code>https://uptime.geomys.org/mirror/log-list
+</code></pre>
+<p>or with this <code>cosigners.json</code> entry</p>
+<pre><code>{
+  &quot;friendly_name&quot;: &quot;uptime.geomys.org Mirror Test CA&quot;,
+  &quot;base_id&quot;: &quot;66252.129.1&quot;,
+  &quot;base_url&quot;: &quot;https://uptime.geomys.org/mirror/ca&quot;,
+  &quot;type&quot;: &quot;ISSUER&quot;,
+  &quot;key_sha256&quot;: &quot;5f4d09862408a6fdc2d0a8a8f8fd286c82e64ba7e23c6e4c67cb1f3d31888220&quot;,
+  &quot;min_log_number&quot;: 1
+}
+</code></pre>
+<p>and the key in</p>
+<pre><code>https://uptime.geomys.org/mirror/cosigners.pem
+</code></pre>
+<p>To run a check, request /mirror/check/ followed by the vkey of the mirror cosigner,
+truncated to the name and key hash, e.g.</p>
+<pre><code>https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.99999.1+d2982f98
+</code></pre>
+<p>The vkey must be one of the known vkeys listed below.</p>
+<p>Each check sends an add-entries request with no entries, which makes the mirror
+cosign the checkpoint again, and then a sign-subtree request. The first check
+also submits the checkpoint and uploads the three entries.</p>
+<p>Both signatures are verified, the cosignature is checked for freshness, and the
+response is</p>
+<pre><code>mirror signatures valid, timestamp 1757980800
+</code></pre>
+<p>The known mirrors are</p>
+<!-- known-mirrors -->
+<p>To add a mirror to the list, <a href="https://github.com/FiloSottile/mostly-harmless/blob/main/filippo.fly.dev/uptime_mirror.go">open a pull request</a>.</p>
+<p>There is also a CT uptime monitoring service at
+<a href="https://uptime.geomys.org/ct/">https://uptime.geomys.org/ct/</a> and a witness
+monitoring service at <a href="https://uptime.geomys.org/witness/">https://uptime.geomys.org/witness/</a>.</p>

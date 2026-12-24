@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	filippo.io/sunlight v0.10.1
-	filippo.io/torchwood v0.10.0
+	filippo.io/torchwood v0.11.0
 	github.com/bluesky-social/indigo v0.0.0-20261020220836-ff87442ff936
 	github.com/cespare/webtest v0.3.0
 	github.com/google/go-github/v93 v93.0.0

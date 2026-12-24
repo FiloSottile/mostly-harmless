@@ -25,16 +25,12 @@ or directly with this log vkey
 
 so it will accept the checkpoint.
 
-To run a check, request /witness/add-checkpoint/ followed by the witness vkey, e.g.
+To run a check, request /witness/add-checkpoint/ followed by the witness vkey,
+truncated to the name and key hash, e.g.
 
-    https://uptime.geomys.org/witness/add-checkpoint/witness.navigli.sunlight.geomys.org+a3e00fe2+BNy/co4C1Hn1p+INwJrfUlgz7W55dSZReusH/GhUhJ/G
+    https://uptime.geomys.org/witness/add-checkpoint/witness.navigli.sunlight.geomys.org+a3e00fe2
 
 The vkey name must be the submission prefix of the witness.
-
-Since ML-DSA vkeys are too long for some uptime monitoring services, the
-witness can also be referenced by just its name and key hash, e.g.
-
-    https://uptime.geomys.org/witness/add-checkpoint/witness.navigli.sunlight.geomys.org+6bc44249
 
 If the key is one of the known vkeys listed below, the signature is
 verified and the response is
@@ -56,4 +52,5 @@ We recommend setting up alerting such that the endpoint is checked from multiple
 locations, and you are only alerted if all locations hit 503s for more than 15 minutes.
 
 There is also a CT uptime monitoring service at
-[https://uptime.geomys.org/ct/](https://uptime.geomys.org/ct/).
+[https://uptime.geomys.org/ct/](https://uptime.geomys.org/ct/) and a tlog-mirror
+monitoring service at [https://uptime.geomys.org/mirror/](https://uptime.geomys.org/mirror/).

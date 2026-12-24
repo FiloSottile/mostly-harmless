@@ -55,4 +55,5 @@ locations, and you are only alerted if all locations hit 503s. The submission
 endpoints require a high (10-15s) timeout.
 
 There is also a witness monitoring service at
-[https://uptime.geomys.org/witness/](https://uptime.geomys.org/witness/).
+[https://uptime.geomys.org/witness/](https://uptime.geomys.org/witness/) and a
+tlog-mirror monitoring service at [https://uptime.geomys.org/mirror/](https://uptime.geomys.org/mirror/).

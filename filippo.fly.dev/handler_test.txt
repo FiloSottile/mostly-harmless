@@ -278,6 +278,29 @@ body contains invalid witness reference
 GET https://uptime.geomys.org/witness/
 body contains witness.navigli.sunlight.geomys.org+6bc44249+
 
+GET https://uptime.geomys.org/mirror/
+body contains Mirror Uptime Monitoring
+body contains https://mirror.exp.magnolia-ca.dev oid/1.3.6.1.4.1.66252.99999.3+d2982f98+
+
+GET https://uptime.geomys.org/mirror/log-list
+body contains origin oid/1.3.6.1.4.1.66252.129.1.0.1
+
+GET https://uptime.geomys.org/mirror/cosigners.pem
+body contains -----BEGIN PUBLIC KEY-----
+
+GET https://uptime.geomys.org/mirror/ca/1/checkpoint
+body contains — oid/1.3.6.1.4.1.66252.129.1 ILYPDg
+
+GET https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.66252.99999.3+d2982f98
+body contains mirror signatures valid, timestamp
+
+GET https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.66252.128.0+48393f19
+body contains mirror signatures valid, timestamp
+
+GET https://uptime.geomys.org/mirror/check/oid/1.3.6.1.4.1.66252.99999.3+00000000
+code == 404
+body contains unknown mirror
+
 GET https://tlog.directory/
 body contains tlog.directory
 

@@ -105,7 +105,7 @@ func uptime(mux *http.ServeMux) {
 	})
 	mux.HandleFunc("uptime.geomys.org/ct/add-pre-chain/{log...}", ctAddPreChain)
 
-	mux.Handle("uptime.geomys.org/witness/{$}", witnessHomeHandler())
+	mux.Handle("uptime.geomys.org/witness/{$}", listHandler("uptime_witness.html", "<!-- known-vkeys -->", knownVKeys))
 	mux.HandleFunc("uptime.geomys.org/witness/log-list", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		fmt.Fprintln(w, "logs/v0")
@@ -224,6 +224,8 @@ func uptime(mux *http.ServeMux) {
 			fmt.Fprintf(w, "witness signature present but NOT verified (unknown key), timestamp %d\n", t)
 		}
 	})
+
+	uptimeMirror(mux)
 }
 
 // knownVKeys are the vkeys that can be referenced by name and key hash in
@@ -249,22 +251,22 @@ var knownVerifiers = func() map[string]*torchwood.CosignatureVerifier {
 	return m
 }()
 
-// witnessHomeHandler serves uptime_witness.html with the list of known
-// vkeys in place of the <!-- known-vkeys --> placeholder.
-func witnessHomeHandler() http.Handler {
-	content, err := htmlContent.ReadFile("uptime_witness.html")
+// listHandler serves the HTML file name with the lines as a preformatted list
+// in place of the placeholder.
+func listHandler(name, placeholder string, lines []string) http.Handler {
+	content, err := htmlContent.ReadFile(name)
 	if err != nil {
-		log.Printf("Failed to read HTML file %q: %v", "uptime_witness.html", err)
+		log.Printf("Failed to read HTML file %q: %v", name, err)
 		return http.NotFoundHandler()
 	}
 	list := &bytes.Buffer{}
 	list.WriteString("<pre><code>")
-	for _, vkey := range knownVKeys {
-		list.WriteString(html.EscapeString(vkey))
+	for _, line := range lines {
+		list.WriteString(html.EscapeString(line))
 		list.WriteString("\n")
 	}
 	list.WriteString("</code></pre>")
-	content = bytes.Replace(content, []byte("<!-- known-vkeys -->"), list.Bytes(), 1)
+	content = bytes.Replace(content, []byte(placeholder), list.Bytes(), 1)
 	return http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
 		rw.Header().Set("Content-Type", "text/html; charset=UTF-8")
 		rw.Write(content)
