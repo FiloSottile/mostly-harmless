@@ -117,6 +117,7 @@ func magnoliaRoutes(mux *http.ServeMux, posts []*buttondownEmail) {
 	}
 	mux.Handle("magnolia-ca.eu/{$}", magnoliaHandler("home", home))
 	mux.Handle("magnolia-ca.eu/images/", StaticHandler())
+	mux.Handle("magnolia-ca.eu/favicon.ico", http.RedirectHandler("/images/magnolia_favicon.ico", http.StatusFound))
 	mux.Handle("www.magnolia-ca.eu/", HostRedirectHandler("magnolia-ca.eu", http.StatusMovedPermanently))
 
 	mux.Handle("blog.magnolia-ca.eu/{$}", magnoliaHandler("index", magnoliaPage{
@@ -128,6 +129,7 @@ func magnoliaRoutes(mux *http.ServeMux, posts []*buttondownEmail) {
 		Posts:       posts,
 	}))
 	mux.Handle("blog.magnolia-ca.eu/images/", StaticHandler())
+	mux.Handle("blog.magnolia-ca.eu/favicon.ico", http.RedirectHandler("/images/magnolia_favicon.ico", http.StatusFound))
 	mux.Handle("blog.magnolia-ca.eu/rss/{$}", magnoliaFeedHandler(posts))
 	mux.Handle("blog.magnolia-ca.eu/feed/{$}", http.RedirectHandler("/rss/", http.StatusFound))
 

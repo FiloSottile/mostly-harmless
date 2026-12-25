@@ -4,9 +4,22 @@ body contains <img src="/images/magnolia_petali_bianchi.svg" alt="Magnolia"
 body contains <a href="https://blog.magnolia-ca.eu/test-post/">Read the announcement</a>
 body contains <form action="https://buttondown.com/api/emails/embed-subscribe/magnolia-ca" method="post">
 body contains <a href="mailto:hi@magnolia-ca.eu">hi@magnolia-ca.eu</a>
+body contains <link rel="icon" href="/images/magnolia_favicon.svg" type="image/svg+xml">
 
 GET https://magnolia-ca.eu/images/magnolia_petali_bianchi.svg
 header content-type == image/svg+xml
+
+GET https://magnolia-ca.eu/favicon.ico
+redirect == /images/magnolia_favicon.ico
+
+GET https://magnolia-ca.eu/images/magnolia_favicon.ico
+code == 200
+
+GET https://magnolia-ca.eu/images/magnolia_favicon.svg
+header content-type == image/svg+xml
+
+GET https://magnolia-ca.eu/images/magnolia_apple_touch_icon.png
+header content-type == image/png
 
 GET https://magnolia-ca.eu/nope
 code == 404
@@ -19,6 +32,10 @@ GET https://blog.magnolia-ca.eu/
 body ~ <h1><a href="/test-post/">A test\x{a0}po\x{2060}st</a></h1>
 body contains A post for the tests.
 body contains <time datetime="2026-12-01">
+body contains <link rel="icon" href="/images/magnolia_favicon.svg" type="image/svg+xml">
+
+GET https://blog.magnolia-ca.eu/favicon.ico
+redirect == /images/magnolia_favicon.ico
 
 GET https://blog.magnolia-ca.eu/test-post
 redirect == /test-post/
