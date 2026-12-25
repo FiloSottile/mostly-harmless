@@ -95,6 +95,8 @@ GET https://geomys.it/images/geomys_base_positivo.png
 
 GET https://magnolia-ca.eu/
 body contains <a href="mailto:hi@magnolia-ca.eu">hi@magnolia-ca.eu</a>
+body contains <a href="https://repo.magnolia-ca.eu/">Repository</a>
+body contains <a href="https://status.magnolia-ca.dev/">Status</a>
 
 GET https://www.magnolia-ca.eu/
 redirect == https://magnolia-ca.eu/
@@ -104,6 +106,20 @@ body contains <link rel="canonical" href="https://blog.magnolia-ca.eu/">
 
 GET https://blog.magnolia-ca.eu/rss/
 body contains <link>https://blog.magnolia-ca.eu/</link>
+
+GET https://repo.magnolia-ca.eu/
+body contains https://repo.magnolia-ca.eu/mtc-disclosures.json
+
+GET https://repo.magnolia-ca.eu/ownership
+body contains 18636291009
+
+GET https://repo.magnolia-ca.eu/mtc-disclosures.json
+body contains "operator_name": "Geomys Trust and Transparency SRL"
+
+GET https://repo.magnolia-ca.eu/mirror-66252.100.pem
+body contains -----BEGIN PUBLIC KEY-----
+
+GET https://repo.magnolia-ca.eu/images/magnolia_fondo_rosa.svg
 
 GET https://blog.filippo.io/123?abc
 redirect == https://words.filippo.io/123?abc

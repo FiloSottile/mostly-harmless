@@ -77,6 +77,35 @@ func magnolia(mux *http.ServeMux) {
 		posts = append(posts, p)
 	}
 	magnoliaRoutes(mux, posts)
+	magnoliaRepository(mux)
+}
+
+// magnoliaDisclosures is the disclosures manifest required by Section 2.1.1 of
+// the Chrome Quantum-resistant Root Program policy.
+//
+//go:embed magnolia_disclosures.json
+var magnoliaDisclosures []byte
+
+// magnoliaMirror66252_100 is the public key of the mirroring cosigner 66252.100.
+//
+//go:embed magnolia_mirror_66252.100.pem
+var magnoliaMirror66252_100 []byte
+
+// magnoliaRepository serves the public Repository of the CA.
+func magnoliaRepository(mux *http.ServeMux) {
+	mux.Handle("repo.magnolia-ca.eu/{$}", HTMLHandler("magnolia_repo.html"))
+	mux.Handle("repo.magnolia-ca.eu/images/", StaticHandler())
+	mux.Handle("repo.magnolia-ca.eu/favicon.ico", http.RedirectHandler("/images/magnolia_favicon.ico", http.StatusFound))
+	mux.Handle("repo.magnolia-ca.eu/ownership", HTMLHandler("magnolia_ownership.html"))
+	mux.HandleFunc("repo.magnolia-ca.eu/mtc-disclosures.json", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Write(magnoliaDisclosures)
+	})
+	mux.HandleFunc("repo.magnolia-ca.eu/mirror-66252.100.pem", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=UTF-8")
+		w.Write(magnoliaMirror66252_100)
+	})
 }
 
 // magnoliaSubscribeTag is how a paragraph with only Buttondown's

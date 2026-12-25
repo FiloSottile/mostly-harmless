@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/GoogleChrome/chromerootprogram/main/content/cqrp/disclosures/mtc-disclosures.schema.json",
+  "operator_name": "Geomys Trust and Transparency SRL",
+  "last_updated": "2026-12-25T16:30:00Z",
+  "global_disclosures": {
+    "ca_repository_url": "https://repo.magnolia-ca.eu/",
+    "legal_entity_and_ownership_url": "https://repo.magnolia-ca.eu/ownership",
+    "operational_status_url": "https://status.magnolia-ca.dev/"
+  }
+}
